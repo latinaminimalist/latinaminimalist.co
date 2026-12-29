@@ -34,144 +34,207 @@
 @font-face {font-family: 'Manufacturing Consent';font-style: normal;font-weight: 400;font-display: block;src: url(fonts/manufacturing-consent-normal-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face {font-family: 'Manufacturing Consent';font-style: normal;font-weight: 400;font-display: block;src: url(fonts/manufacturing-consent-normal-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 </style>
-<style>
-:root{color-scheme:dark;--c:#FCFAF6;--c8:rgba(252,250,246,.82);--c6:rgba(252,250,246,.62);--c2:rgba(252,250,246,.2);--fill:#141414;--oe:"Manufacturing Consent",serif;--cg:"Cormorant Garamond",serif}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#000;color:var(--c);font:17px/1.5 var(--cg);overflow-x:clip}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;border-radius:0}
-p,h1,h2,h3{margin:0;font-weight:400}
+<style>/* Dec 29: same styles as the Minimalism page on kenyalopez.com */
+:root{ color-scheme: dark; --bg: #080706; --band: #14110e; --cream: #e6d8bf; --beige: #b8a284; --brown: #7a5638; --line: #2a231c; --muted: #8f8070; --stone: #6E4128; --ink: #0d0b09; }
+*{ box-sizing: border-box; min-width: 0px; }
+html{ scroll-behavior: smooth; }
+body{ margin: 0px; background: var(--bg); color: var(--cream); font: 19.2px / 1.6 "Cormorant Garamond", serif; overflow-x: clip; }
+a{ color: inherit; }
+.bl{ font-family: "Manufacturing Consent", UnifrakturMaguntia, serif; font-weight: 400; letter-spacing: 0px; }
+section{ padding: 80px 0px; border-top: 1px solid var(--line); }
+h2{ font-size: clamp(40px, 6vw, 64px); line-height: 1; margin: 0px 0px 30px; font-weight: 400; }
+@media (max-width: 780px) {
+section{ padding: 56px 0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+html{ scroll-behavior: auto; }
+}
+.view{ display: none; }
+.view.on{ display: block; }
+.dl{ font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; color: var(--beige); margin: 0px; }
+.pg{ --gut: clamp(20px,3vw,56px); --frame: min(1640px,calc(100vw - 2*var(--gut))); --sy: clamp(64px,10vh,120px); --h2: clamp(40px,4.6vw,84px); }
+.pg .fr{ width: var(--frame); margin: 0px auto; }
+.pg section{ border-top: 0px; padding: var(--sy) 0; }
+.pg h1{ font-size: clamp(56px, 8vw, 140px); line-height: 0.95; margin: 0px 0px 22px; font-weight: 400; color: var(--cream); }
+.pg h2{ font-size: var(--h2); line-height: 1.02; margin: 0px 0px clamp(20px, 2.4vw, 32px); color: var(--cream); }
+#v-latina-minimalist .elf{ display: flex; flex-wrap: wrap; gap: 10px; }
+#v-latina-minimalist .elf input[type="email"]{ flex: 1 1 220px; min-width: 0px; background: none; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--beige); padding: 10px 2px; font: 400 19.2px "Cormorant Garamond", serif; color: var(--cream); outline: none; border-radius: 0px; }
+#v-latina-minimalist .elf input::placeholder{ color: var(--muted); }
+#v-latina-minimalist .elf button{ background: none; color: var(--cream); border: 1px solid var(--beige); padding: 10px 24px; font: 600 14.4px "Cormorant Garamond", serif; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; border-radius: 0px; }
+#v-latina-minimalist .elf .ok{ flex-basis: 100%; margin: 6px 0px 0px; color: var(--cream); }
+#v-latina-minimalist .elf.done input,#v-latina-minimalist .elf.done button{ display: none; }
+.t6 .lp{ display: block; font: 600 max(13px, 0.24em) / 1.4 "Cormorant Garamond", serif; letter-spacing: 0.2em; text-transform: uppercase; margin: 0px 0px 0.3em; }
+.t6 .lo{ display: block; font-family: "Manufacturing Consent", UnifrakturMaguntia, serif; font-size: 1.12em; line-height: 0.9; }
+:root{ --t1: clamp(44px,6.6vw,104px); --t2: clamp(38px,4.6vw,71px); }
+.view .t6{ font-size: var(--t2) !important; }
+.view .t6.t1{ font-size: var(--t1) !important; }
+.lmc{ padding: clamp(10px, 3vh, 40px) 0px clamp(90px, 13vh, 150px); text-align: center; }
+.lmc .lmt{ margin: clamp(40px, 3.8vw, 56px) 0px 0px; font: 600 clamp(17px, 1.9vw, 27px) / 1.2 "Cormorant Garamond", serif; letter-spacing: 0.34em; text-transform: uppercase; color: rgb(252, 250, 246); padding-left: 0.34em; white-space: nowrap; }
+.lmc .nk{ padding-left: 0.34em; font: 600 clamp(10.5px, 0.8vw, 11.5px) / 1 "Cormorant Garamond", serif; letter-spacing: 0.34em; text-transform: uppercase; color: var(--acct); }
+.lmc .nt{ font: italic 400 clamp(16px, 4.3vw, 29px) / 1.2 "Cormorant Garamond", serif; color: rgba(252, 250, 246, 0.8); }
+.lmc .nt b{ font: 400 1.22em / 1 "Manufacturing Consent", serif; color: rgb(252, 250, 246); padding: 0px 0.04em; }
+#v-latina-minimalist .lmc .elf{ width: min(440px, 86vw); margin: clamp(30px, 3vw, 44px) auto clamp(40px, 3.8vw, 56px); display: flex; flex-wrap: wrap; gap: 0px; border: 1px solid rgb(252, 250, 246); text-align: left; }
+#v-latina-minimalist .lmc .elf input[type="email"]{ flex: 1 1 150px; min-width: 0px; border: 0px; background: none; padding: 15px 18px; font: italic 400 19px "Cormorant Garamond", serif; color: rgb(252, 250, 246); outline: 0px; }
+#v-latina-minimalist .lmc .elf input::placeholder{ color: rgba(252, 250, 246, 0.55); }
+#v-latina-minimalist .lmc .elf button{ border: 0px; background: rgb(252, 250, 246); color: rgb(0, 0, 0); padding: 0px 26px; font: 600 12.5px "Cormorant Garamond", serif; letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer; white-space: nowrap; border-radius: 0px; transition: background 0.2s; }
+#v-latina-minimalist .lmc .elf button:hover,#v-latina-minimalist .lmc .elf button:focus-visible{ background: rgb(110, 65, 40); }
+#v-latina-minimalist .lmc .elf .ok{ flex-basis: 100%; margin: 0px; padding: 15px 0px; font: italic 400 19px "Cormorant Garamond", serif; color: rgb(252, 250, 246); text-align: center; }
+#v-latina-minimalist .lmc .elf.done{ border-color: transparent; }
+@media (max-width: 480px) {
+.lmc .lmt{ letter-spacing: 0.26em; padding-left: 0.26em; }
+.lmc .nk{ letter-spacing: 0.2em; }
+}
+.sf{ font: 600 max(11px,calc(var(--u)*.9))/1.5 "Cormorant Garamond",serif; letter-spacing: 0.34em; text-transform: uppercase; color: var(--acct); max-height: 0px; opacity: 0; overflow: hidden; transition: opacity 0.6s, max-height 0.6s; }
+.sf{ width: calc(var(--u)*34); max-width: 100%; }
+@media (max-width: 820px) {
+.sf{ width: auto; }
+}
+body.lm{ --bg: #000; --band: #1C1E1B; --cream: #FCFAF6; --beige: rgba(252,250,246,.74); --muted: rgba(252,250,246,.5); --line: #262826; --stone: #1C1E1B; background: rgb(0, 0, 0); color: rgb(252, 250, 246); }
+body.lm .view,body.lm main{ background: rgb(0, 0, 0); }
+.sf{ white-space: normal; max-height: none !important; opacity: 1 !important; }
+.lmc{ padding: clamp(34px, 3.6vw, 58px) 0px clamp(70px, 9vh, 110px); }
+.lmc .lmt{ margin: 0px; font-size: clamp(18px, 2.15vw, 33px); }
+.lmc .lmd{ display: grid; grid-template-columns: 1fr 1px 1fr; width: min(840px, 100%); margin: clamp(26px, 2.3vw, 36px) auto 0px; align-items: center; }
+.lmc .lmd .dl{ padding: 4px clamp(20px, 3vw, 46px); }
+.lmc .lmd .nk{ margin: 0px; padding-left: 0.4em; font: 600 clamp(11px, 0.8vw, 12.5px) / 1 "Cormorant Garamond", serif; letter-spacing: 0.4em; text-transform: uppercase; color: var(--acct); white-space: nowrap; }
+.lmc .lmd .nt{ display: block; margin: clamp(12px, 1vw, 16px) 0px 0px; white-space: nowrap; font-size: clamp(18px, 1.45vw, 23px); }
+#v-latina-minimalist .lmc .lmd .elf{ width: min(340px, 100%); margin: clamp(16px, 1.3vw, 20px) auto 0px; }
+#v-latina-minimalist .lmc .lmd .elf input[type="email"]{ padding: 10px 14px; font-size: 17px; }
+#v-latina-minimalist .lmc .lmd .elf button{ padding: 0px 20px; font-size: 11.5px; }
+@media (max-width: 820px) {
+.lmc .lmt{ letter-spacing: 0.2em; padding-left: 0.2em; }
+.lmc .lmd{ grid-template-columns: 1fr; margin-top: 34px; }
+.lmc .lmd .dl{ padding: 0px; }
+.lmc .lmd .nk{ letter-spacing: 0.32em; padding-left: 0.32em; }
+}
+:root{ --bg: #000; --band: #0e0e0e; --cream: #FCFAF6; --beige: rgba(252,250,246,.74); --muted: rgba(252,250,246,.5); --line: #262626; --ink: #000; --brown: #6E4128; }
+:root{ --cream: #FCFAF6; --beige: rgba(252,250,246,.74); --muted: rgba(252,250,246,.5); --brown: rgba(252,250,246,.6); --stone: rgba(252,250,246,.6); --acct: rgba(252,250,246,.66); --kcream: #FCFAF6; --kbrown: #6E4128; }
+body.lm{ --cream: #FCFAF6; --beige: rgba(252,250,246,.74); --muted: rgba(252,250,246,.5); --brown: rgba(252,250,246,.6); }
+#v-latina-minimalist .lmc .elf button:hover,#v-latina-minimalist .lmc .elf button:focus-visible{ background: rgb(0, 0, 0) !important; color: rgb(252, 250, 246) !important; border-color: rgb(252, 250, 246) !important; }
+.lmc .lmd{ align-items: center; }
+body.lm{ --line: #262626; }
+@media (max-width: 760px) {
+.lmc .lmd .dl{ order: 1; }
+}
+#v-latina-minimalist .lmh1{ display: flex !important; flex-direction: column !important; align-items: center !important; gap: 0px !important; margin: 0px !important; }
+#v-latina-minimalist .lmh1 .lp{ margin: 0px 0px -0.12em !important; }
+#v-latina-minimalist .lmh1 .lp{ font-family: "Manufacturing Consent", serif !important; letter-spacing: 0px !important; text-transform: none !important; padding-left: 0px !important; font-weight: 400 !important; }
+#v-latina-minimalist .lmh1 .lp,#v-latina-minimalist .lmh1 .lo{ font-size: clamp(44px, 5.4vw, 84px) !important; line-height: 0.95 !important; }
+#v-latina-minimalist .lmc .lmd{ display: flex !important; flex-direction: column !important; align-items: center !important; width: min(560px, 100%) !important; }
+#v-latina-minimalist .lmc .lmd .dl{ order: 0 !important; padding: 0px !important; }
+@media (min-width: 761px) {
+#v-latina-minimalist .lmc .lmd .nk{ font-size: 13px !important; }
+#v-latina-minimalist .lmc .lmd .dl .nt{ font-size: clamp(22px, 1.9vw, 29px) !important; margin-top: 18px !important; }
+#v-latina-minimalist .lmc .lmd .dl{ width: 100% !important; }
+#v-latina-minimalist .lmc .lmd .elf{ width: min(460px, 100%) !important; margin: 26px auto 0px !important; }
+#v-latina-minimalist .lmc .lmd .elf input[type="email"]{ padding: 14px 18px !important; font-size: 19px !important; }
+#v-latina-minimalist .lmc .lmd .elf button{ padding: 0px 28px !important; font-size: 12.5px !important; }
+}
+#v-latina-minimalist .lmc > .fr{ display: flex; flex-direction: column; align-items: center; }
+#v-latina-minimalist .lmc .lmd{ display: contents !important; }
+#v-latina-minimalist .lmc .lmt{ order: -1; margin-top: clamp(52px, 5vw, 76px) !important; }
+#v-latina-minimalist .lmc .lmd .dl{ order: 0 !important; width: min(560px, 100%) !important; margin-top: clamp(26px, 2.3vw, 36px) !important; }
+#v-latina-minimalist .lmc .lmt{ display: none !important; }
+#v-latina-minimalist .lmc .lmd .dl{ margin-top: clamp(52px, 4.6vw, 68px) !important; }
+#v-latina-minimalist .lmc .lmd .dl .nk{ font-size: 12.5px !important; }
+#v-latina-minimalist .lmc .lmd .dl .nt{ font-size: clamp(21px, 1.8vw, 27px) !important; line-height: 1.2 !important; margin-top: 16px !important; }
+#v-latina-minimalist .lmc .lmd .elf{ width: min(440px, 100%) !important; margin: 24px auto 0px !important; }
+.lx{ padding: clamp(10px, 2vw, 30px) 0px 0px; }
+.sf{ margin: 0px; position: relative; overflow: hidden; background: rgb(0, 0, 0); }
+.sf img{ position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: 15s ease 0s infinite normal none running sfx; }
+.sf img:nth-child(2){ animation-delay: 5s; }
+.sf img:nth-child(3){ animation-delay: 10s; }
+.lx .kL{ margin: 0px; font: 400 clamp(34px, 4.6vw, 70px) / 1.06 "Cormorant Garamond", serif; color: rgb(252, 250, 246); text-wrap: balance; }
+.lx .kP{ margin: 0px; font: 400 clamp(21px, 1.9vw, 27px) / 1.36 "Cormorant Garamond", serif; color: rgba(252, 250, 246, 0.92); text-align: left; }
+.lx .kB span{ display: block; margin: 0px 0px 0.78em; max-width: 24em; text-wrap: balance; break-inside: avoid; }
+.lx .kB span:last-child{ margin-bottom: 0px; }
+#v-latina-minimalist .lmc{ padding-top: 0px !important; margin-top: clamp(60px, 7vw, 116px) !important; }
+#v-latina-minimalist .lmc .lmd .dl .nk{ display: none !important; }
+#v-latina-minimalist .lmc .lmd .dl .nt{ margin-top: 0px !important; }
+#v-latina-minimalist .lmc .lmd .dl{ margin-top: 0px !important; }
+.lx.kw{ width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; position: relative; --kp: clamp(20px,6.6vw,104px); padding: 0px !important; }
+#v-latina-minimalist .klg .lmh1{ display: inline-flex !important; }
+.kw .sf::after{ content: ""; position: absolute; inset: 0px; z-index: 2; pointer-events: none; }
+.kw .kL{ letter-spacing: -0.012em; line-height: 0.98; text-align: left; }
+.kw .kB span{ max-width: 26em; }
+.ku .kh{ position: relative; }
+.ku .sf.kd{ position: absolute; inset: 0px; clip-path: polygon(0px 0px, 100% 0px, 0px 100%); }
+.ku .sf.kd::after{ background: linear-gradient(135deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.5) 20%, rgba(0, 0, 0, 0) 44%); }
+.ku .klg{ position: absolute; z-index: 3; left: var(--kp); top: clamp(30px, 5vw, 80px); }
+.ku .kL{ font: italic 400 clamp(32px, 4.5vw, 70px) / 1.06 "Cormorant Garamond", serif; letter-spacing: 0px; margin: 0px; }
+.ku .kP{ font-size: clamp(20px, 1.8vw, 26px); }
+@media (max-width: 760px) {
+.ku .kL{ font-size: 31px; }
+}
+.ksys .kL{ font-size: clamp(32px, 4.1vw, 62px); }
+.ksys .kP{ font-size: clamp(20px, 1.65vw, 24px); margin-top: clamp(28px, 2.8vw, 44px); }
+html #v-latina-minimalist .ksys .lmc{ margin: clamp(54px, 5.4vw, 84px) 0px 0px !important; padding: 0px !important; width: auto !important; text-align: left !important; }
+html #v-latina-minimalist .ksys .lmc .fr{ width: auto !important; max-width: none !important; margin: 0px !important; padding: 0px !important; align-items: flex-start !important; }
+html #v-latina-minimalist .ksys .lmc .lmd .dl{ width: 100% !important; text-align: left !important; }
+html #v-latina-minimalist .ksys .lmc .lmd .dl .nt{ text-align: left !important; margin: 0px !important; font-size: clamp(26px, 2.4vw, 36px) !important; }
+html #v-latina-minimalist .ksys .lmc .lmd .elf{ margin: 24px 0px 0px !important; width: min(440px, 100%) !important; }
+@media (max-width: 760px) {
+.ksys .kh{ display: flex !important; flex-direction: column !important; justify-content: flex-start !important; align-items: stretch !important; height: auto !important; min-height: 0px !important; padding: 84vw 20px 0px !important; }
+.ksys .sf.kd{ inset: 0px 0px auto !important; width: auto !important; height: 120vw !important; clip-path: polygon(0px 0px, 100% 0px, 0px 100%) !important; }
+.ksys .kL{ max-width: 7em; margin-left: auto; text-align: right; }
+.ksys .kP{ margin-top: 62px; }
+}
+.ky .kh{ padding: 45vw var(--kp) clamp(56px,5.4vw,84px) 0; box-sizing: border-box; }
+.kig{ display: flex; justify-content: center; gap: clamp(18px, 1.7vw, 26px); margin-top: clamp(16px, 1.6vw, 24px); }
+.kig a{ color: rgb(252, 250, 246); display: block; line-height: 0; }
+.kig svg{ width: clamp(26px, 2.2vw, 34px); height: clamp(26px, 2.2vw, 34px); display: block; }
+.ku .klg{ text-align: center; }
+.ku .sf.kd::after{ background: linear-gradient(135deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.56) 22%, rgba(0, 0, 0, 0) 48%) !important; }
+@media (min-width: 761px) {
+.kz2 .kh{ padding-top: 47vw; }
+.kz2 .kst > *{ position: relative; z-index: 3; width: min(31vw, 450px); margin-left: auto; }
+.kz2 .kst .kP{ margin-right: 11vw; }
+html #v-latina-minimalist .kz2 .kst .lmc{ margin-left: auto !important; margin-right: 22vw !important; width: min(31vw, 450px) !important; }
+}
+html #v-latina-minimalist .kz2 .lmc .lmd .elf{ flex-wrap: nowrap !important; }
+html #v-latina-minimalist .kz2 .lmc .lmd .elf button{ white-space: nowrap !important; flex: 0 0 auto !important; padding: 0px 22px !important; }
+html #v-latina-minimalist .kz2 .lmc .lmd .elf input[type="email"]{ width: 0px; flex: 1 1 0px !important; min-width: 0px !important; }
+@media (max-width: 760px) {
+html #v-latina-minimalist .kz2 .lmc .lmd .elf button{ letter-spacing: 0.22em !important; padding: 0px 16px !important; }
+}
+.kz2 .kB span{ white-space: normal; text-wrap-style: initial; display: block !important; margin: 0px !important; max-width: none !important; }
+.kz2 .kB span.k2{ margin-top: 1.05em !important; }
+.kz2 .kB span.kar{ font-size: 1.15em; line-height: 1; opacity: 0.7; margin-top: 0.9em !important; }
+html #v-latina-minimalist .kz2.ksys .lmc .lmd .dl .nk{ text-align: center; padding-left: 0.32em; display: block !important; margin: 0px 0px 14px !important; }
+html #v-latina-minimalist .kz2 .lmc .lmd .elf button{ padding: 0px 34px !important; }
+.kz2 .sf img:nth-child(3){ aspect-ratio: 2600 / 2504; transform-origin: 40% 53.5%; width: auto !important; height: 100% !important; max-width: none !important; object-fit: fill !important; inset: 0px auto auto 0px !important; }
+@media (min-width: 761px) {
+.kz2{ --kg: clamp(46px,5vw,80px); --kx: calc(22vw + var(--kp)/2); }
+.kz2 .kh{ padding-top: 53vw !important; }
+.kz2 .sf img:nth-child(3){ transform: translate(-4.3%, -9%) rotate(-7deg) scale(1.461); }
+.kz2 .sf img:nth-child(2){ object-position: 76% 46% !important; }
+.kz2 .sf img:nth-child(1){ object-position: 57% 42% !important; }
+.kz2 .kst > *{ transform: translateX(var(--kx)); width: fit-content !important; margin-left: auto !important; margin-right: auto !important; }
+.kz2 .kst .kL{ width: min(31vw, 450px) !important; text-align: center; }
+.kz2 .kst .kP{ text-align: center; margin: var(--kg) auto 0 !important; }
+html #v-latina-minimalist .kz2 .kst .lmc{ transform: translateX(var(--kx)); margin: calc(var(--kg)*.62) auto 0 !important; width: min(30vw, 430px) !important; }
+html #v-latina-minimalist .kz2.ksys .lmc .fr{ align-items: center !important; }
+html #v-latina-minimalist .kz2.ksys .lmc .lmd .dl .nt{ white-space: nowrap; text-align: center !important; }
+html #v-latina-minimalist .kz2.ksys .lmc .lmd .elf{ margin: 24px auto 0px !important; width: 100% !important; }
+}
+@media (max-width: 760px) {
+.kz2 .sf img:nth-child(3){ transform: translate(-15.1%, -1%) rotate(-7deg) scale(1.136); }
+.kz2 .sf img:nth-child(1){ object-position: 51% 42% !important; }
+.kz2 .kP{ margin-top: 68px !important; text-align: center; }
+.kz2 .kB span.k1,.kz2 .kB span.k2{ white-space: normal; text-wrap-style: balance; }
+.kz2 br.kd{ display: none; }
+html #v-latina-minimalist .kz2.ksys .lmc{ margin-top: 34px !important; }
+html #v-latina-minimalist .kz2.ksys .lmc .lmd .dl .nt{ text-align: center !important; }
+}
+.kz2.ku .sf.kd::after{ background: linear-gradient(135deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.62) 25%, rgba(0, 0, 0, 0) 52%) !important; }
+#v-latina-minimalist .kfl{ margin: clamp(60px, 6vw, 96px) 0px 0px; padding: 0px 0px 44px; text-align: center; font: 600 9px / 1 "Cormorant Garamond", serif; letter-spacing: 0.3em; text-transform: uppercase; }
+#v-latina-minimalist .kfl a{ color: rgba(252, 250, 246, 0.8); text-decoration: none; border-bottom: 1px solid rgba(252, 250, 246, 0.35); padding-bottom: 3px; }
+@keyframes sfx {  0% { opacity: 0; } 10% { opacity: 1; } 33% { opacity: 1; } 43% { opacity: 0; } 100% { opacity: 0; }
+}
 
-/* the options page itself */
-
-/* shared pieces: one type scale for all five */
-.lg{display:flex;flex-direction:column;align-items:center;font:400 44px/.9 var(--oe);text-align:center}
-.nt b{font:400 1.15em/1 var(--oe);font-style:normal;color:var(--c)}
-.ic{display:flex;justify-content:center;gap:14px}
-.ic a{display:grid;place-items:center;width:44px;height:44px;color:var(--c)}
-.ic svg{width:25px;height:25px}
-.nk{font:600 10.5px/1 var(--cg);letter-spacing:.34em;text-transform:uppercase;color:var(--c6)}
-.nt{margin-top:9px;font:italic 400 19px/1.2 var(--cg);color:var(--c8)}
-.nf{margin-top:14px;display:flex;flex-wrap:wrap;height:48px;border:1px solid var(--c);border-radius:12px;overflow:hidden}
-.nf input{flex:1 1 120px;border:0;background:transparent;padding:0 16px;font:italic 400 17px var(--cg);color:var(--c);outline:0;height:100%}
-.nf input::placeholder{color:rgba(252,250,246,.55)}
-.nf button{background:var(--c);color:#000;padding:0 20px;height:100%;font:600 11.5px var(--cg);letter-spacing:.3em;text-transform:uppercase}
-.nf .ok{flex-basis:100%;text-align:center;font:italic 400 18px/46px var(--cg)}
-.nf.done{border-color:transparent}.nf.done input,.nf.done button{display:none}
-/* story rows: tap to open */
-
-/* 1 the card */
-
-/* 2 the fade */
-
-/* 3 the poster */
-
-/* 4 the arch */
-
-/* 5 the profile */
-a:focus-visible,button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-
-/* final two: option 1's setup + option 2's fade + option 5's story tiles */
-
-/* round 3: five openings. Logo leads, headshot supports. Same body under all five. */
-
-/* round 4: logo as header, icons, quote; headshot sits with the newsletter block */
-/* 1 masthead + headshot beside the newsletter line */
-/* 2 header bar + portrait column */
-/* 3 centered logo + headshot popping out of the block */
-/* 4 left-set header + byline */
-/* 5 centered logo + photo inside the block */
-
-/* round 5: centered logo + icons; newsletter; "dreamer turned minimalist." story; closing quote */
-.o9{padding:40px 24px 36px;text-align:center}
-.o9 .lg{font-size:52px}
-.o9 .ic{margin-top:14px}
-.o9 .blk{background:var(--fill);border-radius:12px;padding:18px 16px 16px}
-/* newsletter A: small headshot beside the line (round 4, option 1) */
-/* newsletter B: headshot on the top edge (round 4, option 3) */
-/* story title in the site's title system */
-/* tiles carry title + subtitle */
-/* closing quote, as on kenyalopez.com */
-.o9 .cq{margin:44px 0 0;font:italic 400 21px/1.4 var(--cg);color:var(--c8)}
-.o9 .cq .l{display:block}
-.o9 .cq .x{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(252,250,246,.5)}
-.o9 .cq .rv{font-weight:600;color:var(--c)}
-.o9 .cq .cl{margin-top:.9em;font:600 11px/1.4 var(--cg);font-style:normal;letter-spacing:.2em;text-transform:uppercase}
-
-/* round 6: 4 LM links + write me, newsletter, website-style three-part story, founder section */
-.oa .ic{gap:6px}
-.oa .ic button{display:grid;place-items:center;width:44px;height:44px;color:var(--c)}
-.oa .ic .sub svg{width:22px;height:22px}
-.oa .wm{display:none;margin-top:14px;background:var(--fill);border-radius:12px;padding:20px 16px 18px;text-align:left}
-.oa .wm.open{display:block}
-.oa .wm input,.oa .wm textarea{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid var(--c2);padding:11px 2px;font:italic 400 17px var(--cg);color:var(--c);outline:0;border-radius:0;resize:none}
-.oa .wm ::placeholder{color:rgba(252,250,246,.55)}
-.oa .wm button{margin-top:16px;border:1px solid var(--c);border-radius:10px;padding:12px 22px;font:600 11.5px var(--cg);letter-spacing:.26em;text-transform:uppercase}
-.oa .wm .ok{font:italic 400 19px var(--cg);text-align:center}
-.oa .wm.done input,.oa .wm.done textarea,.oa .wm.done button{display:none}
-.oa .nl{margin-top:34px}
-.oa .blk.n0{padding:20px 16px 18px}
-/* three-part story, as on the Minimalism page of kenyalopez.com (phone layout) */
-.oa .cq{margin-top:52px}
-/* founder */
-
-/* round 7 (structure locked): logo, 4 icons, newsletter, dreamer turned minimalist + 3 thin columns, quote, tiny founder line */
-.ob .cq{margin-top:46px}
-.ob .fline{margin-top:44px;display:flex;align-items:center;justify-content:center;gap:10px;font:600 9px/1 var(--cg);letter-spacing:.3em;text-transform:uppercase;color:var(--c6)}
-.ob .fline a{color:var(--c8);text-decoration:none;border-bottom:1px solid rgba(252,250,246,.35);padding-bottom:3px}
-
-/* ---------- round 8 (.oc): new shoot photo in the newsletter, slash story trio, "by" line ---------- */
-/* story trio */
-.oc .q8k{position:relative;overflow:hidden;cursor:pointer;outline:0}
-.oc .q8i{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;filter:sepia(.42) saturate(.78) contrast(1.06) brightness(.8) hue-rotate(-6deg)}
-.oc .k1 .q8i{background-image:url(img/lm-minimalists.jpg);background-position:50% 30%}
-.oc .k2 .q8i{background-image:url(img/h4-closet2.jpg);background-position:30% 36%}
-.oc .k3 .q8i{background-image:url(img/lm3-monks.jpg);background-position:84% 52%}
-.oc .q8c{display:block;margin-top:7px;font:600 8.5px/1.4 var(--cg);letter-spacing:.32em;text-transform:uppercase;color:rgba(252,250,246,.62)}
-.oc .q8c::after{content:" \2192"}
-/* A: three stacked slashes */
-/* B: three leaning slashes side by side */
-.oc .q8l .q8r{display:flex;margin:0 -6px}
-.oc .q8l .q8k{flex:1;height:210px;clip-path:polygon(20% 0,100% 0,80% 100%,0 100%);margin:0 -5.5%}
-.oc .q8l .q8k:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,80% 100%,0 100%)}
-.oc .q8l .q8k:last-child{margin-right:0;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
-.oc .q8l .q8i::after{content:"";position:absolute;inset:-1px;background:linear-gradient(transparent 30%,rgba(0,0,0,.9) 88%)}
-.oc .q8l .q8x{position:absolute;left:0;right:0;bottom:16px;z-index:2;text-align:center}
-.oc .q8l .q8k:first-child .q8x{padding-right:16%}.oc .q8l .q8k:last-child .q8x{padding-left:16%}.oc .q8l .k2 .q8x{transform:translateX(-9%)}
-.oc .q8l .q8c{font-size:7px;letter-spacing:.24em;margin-top:6px}
-.oc .q8l.has .q8k:not(.on) .q8i{filter:sepia(.42) saturate(.6) contrast(1.06) brightness(.42)}
-.oc .q8l.has .q8k:not(.on) .q8x{opacity:.55}
-.oc .q8l .q8k.on .q8c{visibility:hidden}
-.oc .q8l .q8p{display:none;margin:22px 4px 0;text-align:left}
-.oc .q8l .q8p.on{display:block}
-.oc .q8l .q8p b{display:block;font:600 11px/1.4 var(--cg);letter-spacing:.3em;text-transform:uppercase}
-.oc .q8l .q8p p{margin:8px 0 0;font-size:16px;line-height:1.5;color:rgba(252,250,246,.94)}
-
-/* ---------- round 9 (.od): one intro line over the newsletter, round book photo left of the line ---------- */
-.od .in{margin:34px 0 16px}
-.od .in.a{font:600 10.5px/1.5 var(--cg);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--c8)}
-.od .in.b{margin:36px 0 18px}
-.od .in+.blk{margin-top:0}
-
-/* ---------- round 10: two treatments of the story title that don't fight the logo ---------- */
-.od .t10{margin:42px 0 18px}
-.od .t10.a{font:600 11px/1.5 var(--cg);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--c)}
-.od .t10.b{font:italic 400 24px/1.2 var(--cg);color:var(--c8)}
-.od .t10.b b{font-weight:600;color:var(--c)}
-
-/* ---------- round 11: final pieces, only the newsletter position changes ---------- */
-.od .ic+.wm+.t10{margin-top:34px}
-.od .q8+.blk,.od .cq+.blk{margin-top:46px}
-
-/* ---------- the real page ---------- */
-.pg{max-width:430px;margin:0 auto;padding-top:56px;padding-bottom:44px}
-.oc .q8k h3{margin:0;font:400 22px/1 var(--oe)}
-.od .t10.a{font-weight:500;color:var(--c6)}
-.od .t10.a b{font-weight:700;color:var(--c)}
-.ic .sub{display:grid;place-items:center;width:44px;height:44px;color:var(--c)}
-.oa .wm .wmh{margin:0 0 6px;font:400 30px/1 var(--oe);text-align:center}
-.od .ic+.wm+.t10{margin-top:34px}
-.od .q8+.blk{margin-top:46px}
-.er{margin:10px 0 0;font-size:14px;color:var(--c8)}
+/* standalone page: no site menu; one small link back to kenyalopez.com */
+#v-latina-minimalist .kfl{margin:clamp(60px,6vw,96px) 0 0;padding:0 0 44px;text-align:center;font:600 9px/1 "Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase}
+#v-latina-minimalist .kfl a{color:rgba(252,250,246,.8);text-decoration:none;border-bottom:1px solid rgba(252,250,246,.35);padding-bottom:3px}
 </style>
 <!-- visitor analytics (Google Analytics). Runs only on the live site. No analytics cookies in Europe. -->
 <script>
@@ -183,35 +246,28 @@ gtag('js',new Date());gtag('config','G-FZW17TE24W',{});
 const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-FZW17TE24W';document.head.appendChild(s);
 }
 </script>
-<style>/* Dec 28: subtitles in the open story text, mission as the close */
-.oc .q8l .q8p i{display:block;margin-top:5px;font:italic 400 17px/1.3 var(--cg);color:var(--c8)}
-.oc .q8l .q8p p{margin-top:10px}
-.o9 .cq.ms .cl{margin:0 0 .7em}
-.o9 .cq.ms{margin-top:20px}
-.o9 .cq.ms .l+.l{font-size:min(3.95vw,17px);white-space:nowrap;color:var(--c)}
-.o9 .cq.ms s{text-decoration-thickness:1px;text-decoration-color:rgba(252,250,246,.85)}
-</style>
 </head>
-<body>
-<main class="o o9 oa ob oc od pg"><h1 class="lg" aria-label="Latina Minimalist"><span aria-hidden="true">latina</span><span aria-hidden="true">minimalist</span></h1><div class="ic"><a target="_blank" rel="noopener" href="https://www.instagram.com/latina.minimalist" aria-label="Latina Minimalist on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@latina.minimalist" aria-label="Latina Minimalist on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a><span class="sub" role="img" aria-label="Substack, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></span><button type="button" class="mailb" aria-expanded="false" aria-controls="wm" aria-label="Email Latina Minimalist"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5zm2.2.5 7.8 6.1L19.8 6zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9V18h16z"/></svg></button></div><div class="wm" id="wm"><h2 class="wmh">write me.</h2><form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot"><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty <input name="bot" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="source" value="latinaminimalist.co"><input name="name" required placeholder="your name" autocomplete="name" aria-label="Name"><input type="email" name="email" required placeholder="your email" autocomplete="email" aria-label="Email"><textarea name="message" rows="2" required placeholder="what&rsquo;s on your mind?" aria-label="Message"></textarea><button type="submit">send &rarr;</button><p class="ok" hidden>Got it. I&rsquo;ll be in touch.</p><p class="er" hidden>That didn&rsquo;t send. Try again.</p></form></div><h2 class="t10 a"><b>dreamer</b> <span>turned</span> <b>minimalist.</b></h2><div class="q8 q8l"><div class="q8r"><article class="q8k k1" tabindex="0" role="button" aria-expanded="false"><div class="q8i"></div><div class="q8x"><h3>finding</h3><span class="q8c">read more</span></div></article><article class="q8k k2" tabindex="0" role="button" aria-expanded="false"><div class="q8i"></div><div class="q8x"><h3>becoming</h3><span class="q8c">read more</span></div></article><article class="q8k k3" tabindex="0" role="button" aria-expanded="false"><div class="q8i"></div><div class="q8x"><h3>building</h3><span class="q8c">read more</span></div></article></div><div class="q8p k1"><b>finding</b><i>the duality of the american dream.</i><p>Constantly chasing the next big thing can be a blessing &amp; a curse. My immigrant hustle thrives on it. My inner child questioned it. One TED talk by The Minimalists taught me how to feed both. I had to find my enough before the hustle decided for me.</p></div><div class="q8p k2"><b>becoming</b><i>a minimalist beyond the closet.</i><p>Post-grad, I had no idea what I wanted. So I removed what I didn&rsquo;t. I went from a full closet to a capsule wardrobe, car to Vespa. Eventually, I pulled a Hannah Montana: a career in California &amp; a slower life in Mexico. Slowly but surely, life started to feel like a canvas I could paint, intentionally.</p></div><div class="q8p k3"><b>building</b><i>a rich life with less.</i><p>Five years in, I spent weeks with the OGs of living happier with less, Buddhist monks in Thailand. I left convinced of two things: I was just starting to scratch the surface, &amp; many of my people still have it backwards. We were taught to chase more, never to define enough. My own definition is ever evolving, it&rsquo;s the compass for my joy &amp; impact, &amp; I&rsquo;m taking you along for the ride. Finally. &#129401;</p></div></div><div class="blk n0 nl"><p class="nk">the newsletter</p><p class="nt">live <b>richer</b> with <b>less</b>.</p><form class="nf" name="email-list" method="POST" data-netlify="true" netlify-honeypot="bot"><input type="hidden" name="form-name" value="email-list"><p hidden><label>Leave this empty <input name="bot" tabindex="-1" autocomplete="off"></label></p><input type="hidden" name="source" value="latinaminimalist.co"><input type="email" name="email" aria-label="Email" required placeholder="your email" autocomplete="email"><button type="submit">join</button><p class="ok" hidden>You&rsquo;re on the list.</p><p class="er" hidden>That didn&rsquo;t send. Try again.</p></form></div><p class="cq ms"><span class="l cl">on a mission</span><span class="l">to treat the <s>American</s> dream like a canvas, not a ladder.</span></p><p class="fline"><a target="_blank" rel="noopener" href="https://kenyalopez.com">kenya lopez</a></p></main>
+<body class="lm">
+<main>
+<div class="view pg on" id="v-latina-minimalist">
+ <section class="lx kw ku ksys ky kz2"><div class="kh"><figure class="sf kd" data-f="contrast(1.08) brightness(.82) saturate(.8) sepia(.16)" data-p="46% 42%|60% 46%|42% 20%" data-d="0,5,10"><img src="img/h4-closet2.jpg" alt="Kenya with her dog by her capsule closet" style="object-position:46% 42%;filter:contrast(1.08) brightness(.82) saturate(.8) sepia(.16);animation-delay:0s"><img src="img/lm3-monks.jpg" alt="Kenya with Buddhist monks in Thailand" style="object-position:60% 46%;filter:contrast(1.08) brightness(.82) saturate(.8) sepia(.16);animation-delay:5s"><img src="img/lm-minimalists-x.jpg" alt="Kenya with The Minimalists" style="object-position:42% 20%;filter:contrast(1.08) brightness(.82) saturate(.8) sepia(.16);animation-delay:10s"></figure><div class="klg"><h1 class="bl t6 t1 lmh1" aria-label="Latina Minimalist"><span class="lp" aria-hidden="true">latina</span><span class="lo" aria-hidden="true">minimalist</span></h1><div class="kig"><a target="_blank" rel="noopener" href="https://www.instagram.com/latina.minimalist" aria-label="Latina Minimalist on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@latina.minimalist" aria-label="Latina Minimalist on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a><a aria-label="Latina Minimalist on Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></div></div><div class="kst"><p class="kL">minimalism para latinos craving a simpler dream.</p><p class="kP kB"><span class="k1">We&rsquo;re known for chasing the dream. Hard.<br class="kd"> Yet in the pursuit of more, we forget to<br class="kd"> define enough. The crazy part? That one answer<br class="kd"> unlocks a whole new level of reaching more.</span><span class="k2">Five years in, I&rsquo;ve met The Minimalists &amp; spent<br class="kd"> weeks with Buddhist monks, the OGs of happier<br class="kd"> with less, &amp; I&rsquo;m convinced my people are sleeping<br class="kd"> on this forgotten, free tool to access wealth<br class="kd"> &amp; joy. I&rsquo;m just scratching the surface.<br class="kd"> Let&rsquo;s learn together.</span><span class="kar" aria-hidden="true">&darr;</span></p><section class="lmc"><div class="fr">
+  <h2 class="lmt">join the community.</h2>
+  <div class="lmd"><div class="dl"><p class="nk">the newsletter</p><div class="khd"><p class="nt">live <b>richer</b> with <b>less</b>.</p></div><form class="elf" name="email-list" method="POST" data-netlify="true" netlify-honeypot="bot"><input type="hidden" name="form-name" value="email-list"><input type="hidden" name="source" value="latinaminimalist.co"><p hidden><input name="bot" tabindex="-1" autocomplete="off"></p><input type="email" name="email" aria-label="Email" required placeholder="your email" autocomplete="email"><button type="submit">join</button><p class="ok" hidden>You&rsquo;re on the list.</p></form></div></div>
+ </div></section></div></div></section>
+ <p class="kfl"><a target="_blank" rel="noopener" href="https://kenyalopez.com">kenya lopez</a></p>
+</div>
+</main>
 <script>
-// envelope icon opens the "write me." form
-(()=>{const b=document.querySelector('.mailb'),w=document.getElementById('wm');b.addEventListener('click',()=>{const o=w.classList.toggle('open');b.setAttribute('aria-expanded',o);if(o)w.querySelector('input[name=name]').focus()})})();
-// forms post in place (Netlify Forms); messages reach the owner's inbox, the address is never on the page
-// FORM_ENDPOINT: where both forms post. '/' = this site's own Netlify Forms; for another host, put the form inbox URL here.
-// Form names: "email-list" (field: email) and "contact" (fields: name, email, message). Both carry form-name, source and the honeypot "bot".
+// newsletter form posts in place; messages reach the owner's inbox, the address is never on the page
+// FORM_ENDPOINT: where the form posts. Form name "email-list" (field: email), with form-name, source and the honeypot "bot".
 const FORM_ENDPOINT='https://kenyalopez.netlify.app/';
 const live=/(^|\.)latinaminimalist\.co$|\.netlify\.app$|\.github\.io$/.test(location.hostname);
-document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
- const ok=f.querySelector('.ok'),er=f.querySelector('.er');
- const done=()=>{er.hidden=true;(f.closest('.wm')||f).classList.add('done');ok.hidden=false},fail=()=>{er.hidden=false};
- if(!live)return done();
- fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>r.ok?done():fail(),fail)}));
-// story trio: all closed by default; tap opens one, tap again / tap outside / Escape closes
-(()=>{const a=document.querySelector('.q8'),cs=[...a.querySelectorAll('.q8k')],ps=[...a.querySelectorAll('.q8p')];
- const set=i=>{cs.forEach((x,j)=>{const on=j===i;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on);ps[j].classList.toggle('on',on)});a.classList.toggle('has',i>=0)};
- cs.forEach((c,i)=>{const f=()=>set(c.classList.contains('on')?-1:i);c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
- document.addEventListener('click',e=>{if(!e.target.closest('.q8'))set(-1)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(-1)})})();
+document.querySelectorAll('.elf').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+ const ok=f.querySelector('.ok'),b=f.querySelector('button[type=submit]');ok.dataset.t??=ok.textContent;b.disabled=true;
+ const show=(sent)=>{b.disabled=false;ok.textContent=sent?ok.dataset.t:'That didn\u2019t send. Please try again.';ok.hidden=false;f.classList.toggle('done',sent)};
+ if(!live)return show(true);
+ fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+ .then(r=>show(r.ok),()=>show(false))}));
 </script>
 </body>
 </html>
